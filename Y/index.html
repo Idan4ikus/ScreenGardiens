@@ -1,29 +1,84 @@
-
-
-
 <!DOCTYPE html>
-<html>
-  <head>
+<html lang="he">
+
+<head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Welcome</title>
+    <title>שומרי מסך</title>
 
     <script defer src="/__/firebase/12.8.0/firebase-app-compat.js"></script>
     <script defer src="/__/firebase/12.8.0/firebase-auth-compat.js"></script>
-
-    <!-- בלי emulator -->
     <script defer src="/__/firebase/init.js"></script>
 
-    <!-- האפליקציה שלך אחרון -->
+    <link rel="stylesheet" href="General.css">
+    <link rel="stylesheet" href="Button.css">
+</head>
 
-  </head>
+<body>
+    <div class="pledge-overlay" id="pledgeOverlay" aria-hidden="true">
+        <div class="pledge-card" role="dialog" aria-modal="true" aria-labelledby="pledgeTitle">
+            <h2 class="pledge-title" id="pledgeTitle">התחייבות לשיח מכבד</h2>
+            <p class="pledge-text">אני מתחייב/ת לשמור על שיח טוב ומכבד ברשת.</p>
+            <label class="pledge-check">
+                <input type="checkbox" id="pledgeCheckbox">
+                <span>אני מסכים/ה ומתחייב/ת</span>
+            </label>
+            <button class="button pledge-button" id="pledgeAccept" disabled>אני מתחייב/ת</button>
+        </div>
+    </div>
 
-  <body>
-                  <button onclick="googleLogin()">Login</button>
-        <script src="app.js">
+    <header class="hero hero-full">
+        <img class="hero-image" src="assets/hero.svg" alt="" />
+        <div class="hero-overlay">
+            <nav class="shelf" aria-label="ניווט ראשי">
+                <a class="button shelf-button" data-button="photexts" href="photexts.html">פוטקסטים</a>
+                <a class="button shelf-button" data-button="stickers" href="stickers.html">סטיקרים</a>
+                <a class="button shelf-button" data-button="supporters" href="supporters.html">מפורסמים תומכים</a>
+                <a class="button shelf-button" data-button="about" href="about.html">אודות</a>
+            </nav>
 
-        </script>
+            <div class="hero-text">
+                <h1 class="hero-title">שומרי מסך</h1>
+                <p class="hero-subtitle" id="heroSubtitle">שדגשדגשדגשגג</p>
+            </div>
+        </div>
+    </header>
 
-    <h1>Hello My Site</h1>
-  </body>
+    <section class="info-section">
+        <div class="info-inner">
+            <h2 class="info-heading" id="infoHeading">מילה טובה</h2>
+            <p class="info-lead" id="infoLead">כמה מילים נכונות בזמן הנכון יכולות לשנות יום שלם.</p>
+
+            <div class="info-grid">
+                <article class="info-card" tabindex="0" data-card="0">
+                    <h3 class="info-title">למה זה חשוב</h3>
+                    <p class="info-text">שיח מכבד יוצר תחושת ביטחון, מפחית אלימות מילולית ומחזק קהילות.</p>
+                </article>
+                <article class="info-card" tabindex="0" data-card="1">
+                    <h3 class="info-title">איך זה עוזר</h3>
+                    <p class="info-text">מילה טובה משפרת מצב רוח, מעלה מוטיבציה ומעודדת שיתוף פעולה.</p>
+                </article>
+                <article class="info-card" tabindex="0" data-card="2">
+                    <h3 class="info-title">מה אני יכול/ה לעשות</h3>
+                    <p class="info-text">לחשוב לפני תגובה, לפרגן בכנות, ולהתערב בצורה מכבדת כשצריך.</p>
+                </article>
+                <article class="info-card" tabindex="0" data-card="3">
+                    <h3 class="info-title">דוגמאות קטנות</h3>
+                    <p class="info-text">"כל הכבוד", "תודה על השיתוף", "זה באמת עזר לי להבין".</p>
+                </article>
+                <article class="info-card" tabindex="0" data-card="4">
+                    <h3 class="info-title">טיפ ליום טוב</h3>
+                    <p class="info-text">הודעות קצרות ומעודדות עושות הבדל גדול.</p>
+                </article>
+                <article class="info-card" tabindex="0" data-card="5">
+                    <h3 class="info-title">כוח של דוגמה</h3>
+                    <p class="info-text">כשאנחנו מדברים יפה, אחרים מצטרפים לשיח מכבד.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+
 </html>

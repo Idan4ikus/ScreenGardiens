@@ -1,0 +1,113 @@
+/* Page two styling */
+:root {
+    --bg-start: #eef5f4;
+    --bg-end: #cfe4dd;
+    --hero-shadow: rgba(0, 0, 0, 0.2);
+}
+
+body {
+    font-family: "Bu Drakonit", 'Garamond', serif;
+    background: linear-gradient(140deg, var(--bg-start), var(--bg-end));
+    color: #1b2a2a;
+    margin: 0;
+    min-height: 100vh;
+}
+
+.layout {
+    width: min(960px, 92vw);
+    margin: 0 auto;
+    padding: 32px 0 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.hero {
+    position: relative;
+    height: 66vh;
+    min-height: 320px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 30px var(--hero-shadow);
+    animation: floatIn 0.8s ease-out both;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20, 64, 64, 0.1), rgba(12, 32, 32, 0.55));
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(1.05) contrast(1.05);
+}
+
+.hero-title {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    color: #fff;
+    text-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    z-index: 1;
+    animation: fadeUp 0.9s ease-out 0.2s both;
+}
+
+.content {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    animation: fadeUp 0.9s ease-out 0.35s both;
+}
+
+.subtitle {
+    margin: 0;
+    font-size: 18px;
+}
+
+@media (max-width: 640px) {
+    .hero {
+        height: 48vh;
+        min-height: 240px;
+    }
+
+    .hero-title {
+        font-size: 28px;
+        text-align: center;
+        padding: 0 10px;
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatIn {
+    from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
