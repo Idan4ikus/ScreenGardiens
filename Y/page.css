@@ -78,6 +78,119 @@ body {
     padding: 40px 0 70px;
 }
 
+.podcast-section {
+    margin-bottom: 40px;
+}
+
+.podcast-section-title {
+    margin: 0 0 18px;
+    font-size: 28px;
+    color: #0E1A47;
+}
+
+.podcast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.podcast-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 14px 26px rgba(0, 0, 0, 0.12);
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    overflow: hidden;
+}
+
+.podcast-media {
+    background: #1f1f1f;
+}
+
+.podcast-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.podcast-body {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.podcast-title {
+    margin: 0;
+    font-size: 20px;
+    color: #0E1A47;
+}
+
+.podcast-description {
+    margin: 0;
+    font-size: 16px;
+    color: #2c2c2c;
+}
+
+.podcast-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.podcast-play {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 16px;
+    font-weight: bold;
+    background: linear-gradient(120deg, #df4e39, #f4a261);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.podcast-play:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 22px rgba(0, 0, 0, 0.2);
+}
+
+.podcast-seek {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 200px;
+    flex: 1;
+}
+
+.podcast-range {
+    width: 100%;
+}
+
+.podcast-time {
+    font-size: 14px;
+    color: #444;
+}
+
+.podcast-file {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    color: #333;
+}
+
+.podcast-input {
+    font-family: inherit;
+}
+
+.podcast-audio {
+    display: none;
+}
+
 .gallery {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -131,6 +244,14 @@ body {
 
     .page-title {
         font-size: 32px;
+    }
+
+    .podcast-card {
+        grid-template-columns: 1fr;
+    }
+
+    .podcast-media {
+        height: 180px;
     }
 }
 

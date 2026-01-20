@@ -21,6 +21,75 @@ const initPledge = () => {
   });
 };
 
+const formatTime = (value) => {
+  if (!Number.isFinite(value) || value <= 0) return "0:00";
+  const minutes = Math.floor(value / 60);
+  const seconds = Math.floor(value % 60);
+  return `${minutes}:${seconds.toString().padStart(2, "0")}`;
+};
+
+const initPodcastPlayers = () => {
+  const cards = document.querySelectorAll("[data-podcast]");
+  if (!cards.length) return;
+
+  cards.forEach((card) => {
+    const audio = card.querySelector(".podcast-audio");
+    const playButton = card.querySelector(".podcast-play");
+    const range = card.querySelector(".podcast-range");
+    const current = card.querySelector(".podcast-current");
+    const duration = card.querySelector(".podcast-duration");
+    const fileInput = card.querySelector(".podcast-input");
+    if (!audio || !playButton || !range || !current || !duration) return;
+
+    const syncDuration = () => {
+      range.max = audio.duration || 0;
+      duration.textContent = formatTime(audio.duration);
+    };
+
+    playButton.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener("play", () => {
+      playButton.textContent = "Pause";
+    });
+
+    audio.addEventListener("pause", () => {
+      playButton.textContent = "Play";
+    });
+
+    audio.addEventListener("loadedmetadata", syncDuration);
+    audio.addEventListener("timeupdate", () => {
+      if (!range.matches(":active")) {
+        range.value = audio.currentTime;
+      }
+      current.textContent = formatTime(audio.currentTime);
+    });
+
+    range.addEventListener("input", () => {
+      audio.currentTime = Number(range.value);
+    });
+
+    if (fileInput) {
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        const objectUrl = URL.createObjectURL(file);
+        if (audio.dataset.objectUrl) {
+          URL.revokeObjectURL(audio.dataset.objectUrl);
+        }
+        audio.dataset.objectUrl = objectUrl;
+        audio.src = objectUrl;
+        audio.load();
+      });
+    }
+  });
+};
+
 window.addEventListener("load", () => {
   if (typeof firebase !== "undefined") {
     console.log("firebase exists?", typeof firebase !== "undefined");
@@ -28,6 +97,7 @@ window.addEventListener("load", () => {
   }
 
   initPledge();
+  initPodcastPlayers();
 });
 
 function googleLogin() {
